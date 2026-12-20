@@ -14,7 +14,7 @@ const tools=[
  ['export_fixture','Export one transformed table as a ZIP.',spec],
  ['payment_options','Describe paid batch and payment options.',obj({})]
 ].map(([name,description,inputSchema])=>({name,description,inputSchema}));
-const discovery=declareDiscoveryExtension({method:'POST',bodyType:'json',input:{tables:[{name:'sample',csv:'id,email\\n1,example@example.com'}]},inputSchema:spec,output:{example:{manifest:{tables:[]},zipBase64:''}}});
+const discovery=declareDiscoveryExtension({method:'POST',bodyType:'json',input:{tables:[{name:'sample',csv:'id,email\n1,example@example.com'}]},inputSchema:spec,output:{example:{manifest:{tables:[]},zipBase64:''}}});
 const server=new x402ResourceServer(new HTTPFacilitatorClient({url:'https://facilitator.payai.network'})).register('eip155:8453',new ExactEvmScheme());
 const paid=new Hono();paid.onError(()=>json({error:'Payment service unavailable'},503));
 paid.use('/v1/pack',paymentMiddleware({'POST /v1/pack':{accepts:{scheme:'exact',network:'eip155:8453',price:'$30.00',payTo:wallet},description:'Test data fixture batch',mimeType:'application/json',serviceName:'Test Data Fixture Studio',tags:['data','testing','privacy'],extensions:discovery}},server));
@@ -25,7 +25,7 @@ function mcp(m,origin){
  if(!m||m.jsonrpc!=='2.0'||typeof m.method!=='string')return json({jsonrpc:'2.0',id:m?.id??null,error:{code:-32600,message:'Invalid request'}});
  if(m.id===undefined)return new Response(null,{status:202});
  const reply=result=>json({jsonrpc:'2.0',id:m.id,result});
- if(m.method==='initialize')return reply({protocolVersion:'2025-03-26',capabilities:{tools:{}},serverInfo:{name:'test-data-fixture-studio',version:'1.0.0'}});
+ if(m.method==='initialize')return reply({protocolVersion:'2025-03-26',capabilities:{tools:{}},serverInfo:{name:'test-data-fixture-studio',version:'1.0.1'}});
  if(m.method==='ping')return reply({});
  if(m.method==='tools/list')return reply({tools});
  if(m.method==='tools/call')return (async()=>{try{const n=m.params?.name,a=m.params?.arguments??{};let v;if(n==='payment_options')v=options(origin);else if(n==='inspect_fixture')v=(await result(a,1)).manifest;else if(n==='export_fixture')v=await pack(a,1);else throw Error('Unknown tool');return reply({content:[{type:'text',text:JSON.stringify(v)}]})}catch(e){return reply({isError:true,content:[{type:'text',text:e.message}]})}})();
