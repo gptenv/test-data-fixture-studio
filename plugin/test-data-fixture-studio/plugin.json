@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "test-data-fixture-studio",
+  "version": "1.0.0",
+  "description": "Prepare related CSV and JSON fixtures.",
+  "author": {
+    "name": "gptenv"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/gptenv/test-data-fixture-studio",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Test Data Fixture Studio",
+        "shortDescription": "Prepare test fixtures",
+        "longDescription": "Prepare consistent pseudonyms and export related test fixtures.",
+        "developerName": "gptenv",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Prepare these test fixtures.",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}
